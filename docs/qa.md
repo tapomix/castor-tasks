@@ -46,24 +46,24 @@ exit code returned by the analyzers.
 
 ---
 
-### `lint` - Lint Twig Templates
+### `lint-twig` - Lint Twig Templates
 
 Lint Twig templates using Symfony's built-in linter.
 
-**Aliases:** `tapomix-qa:lint`, `lint`
+**Aliases:** `tapomix-qa:lint-twig`, `lint-twig`
 
 **Availability:** Symfony projects only (`APP_FRAMEWORK=symfony`)
 
 **Usage:**
 
 ```bash
-castor lint
+castor lint-twig
 ```
 
 **How it works:**
 
 ```bash
-# castor lint
+# castor lint-twig
 # becomes:
 docker compose (...options...) exec php php bin/console lint:twig --show-deprecations templates/
 ```
@@ -71,6 +71,45 @@ docker compose (...options...) exec php php bin/console lint:twig --show-depreca
 **Requirements:**
 
 - `symfony/twig-bundle` must be installed
+
+---
+
+### `lint-yaml` - Lint YAML Config Files
+
+Lint the YAML config files with Symfony's built-in linter and, when possible, validate them against
+`config/schema.json`.
+
+Symfony only loads the `when@<env>` block of the current environment: a typo in `when@prod` (misspelled key, wrong
+type) goes unnoticed in dev and test and shows up at deploy time. The schema validation checks every `when@*` block.
+
+**Aliases:** `tapomix-qa:lint-yaml`, `lint-yaml`
+
+**Availability:** Symfony projects only (`APP_FRAMEWORK=symfony`)
+
+**Usage:**
+
+```bash
+castor lint-yaml
+```
+
+**How it works:**
+
+```bash
+# castor lint-yaml, with opis/json-schema installed
+# becomes:
+docker compose (...options...) exec php php bin/console lint:yaml --check-schema config/
+
+# castor lint-yaml, without opis/json-schema (syntax only, with a warning)
+# becomes:
+docker compose (...options...) exec php php bin/console lint:yaml config/
+```
+
+`--check-schema` is never passed without `opis/json-schema`: the command would fail instead of skipping the schema.
+
+**Requirements:**
+
+- `symfony/yaml` must be installed
+- `opis/json-schema` (dev dependency) and Symfony 8.2+ for the schema validation
 
 ---
 
@@ -283,7 +322,7 @@ If your code is at the root level of your project, use `.` as value.
 | Variable | Default | Description |
 | -------- | ------- | ----------- |
 | `APP.CODE_PATH` | `code` | Path to application code in container |
-| `APP.FRAMEWORK` | `vanilla` | Framework type (affects availability of `lint`, `pint`, `twig-cs`) |
+| `APP.FRAMEWORK` | `vanilla` | Framework type (affects availability of `lint-twig`, `lint-yaml`, `pint`, `twig-cs`) |
 | `DOCKER.SERVICES.PHP` | `php` | PHP service name in docker-compose |
 
 ---

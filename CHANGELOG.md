@@ -3,6 +3,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- `lint-yaml` (Symfony, dev) to lint the YAML config files: `lint:yaml --check-schema config/` validates every
+  `when@*` block against `config/schema.json` when `opis/json-schema` is installed, otherwise syntax only with a
+  warning; run by `qa`
+
+### Changed
+
+- **Breaking:** the Twig linter `lint` is renamed `lint-twig` (`tapomix-qa:lint-twig`), next to `lint-yaml`; the
+  `lint` alias is removed
+
+---
+
 ## [0.6.3] - 2026-11-26
 
 ### Added

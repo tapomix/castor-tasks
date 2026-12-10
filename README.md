@@ -256,7 +256,8 @@ Quality assurance and code analysis tools.
 
 ```bash
 castor qa
-castor lint
+castor lint-twig
+castor lint-yaml
 castor php-cs (--fix)
 castor phpstan
 castor pint (--fix)
