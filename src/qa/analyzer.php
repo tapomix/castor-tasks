@@ -35,6 +35,32 @@ function lint(): int
     return analyze(['php', 'bin/console', 'lint:twig', '--show-deprecations', 'templates/']);
 }
 
+/** @return string[] */
+function buildLintYamlCommand(bool $checkSchema): array
+{
+    // without opis/json-schema, --check-schema makes the command fail instead of skipping the schema
+    return ['php', 'bin/console', 'lint:yaml', ...($checkSchema ? ['--check-schema'] : []), 'config/'];
+}
+
+#[AsTask(namespace: TAPOMIX_NAMESPACE_QA, description: 'Lint YAML config files', aliases: ['lint-yaml'], enabled: EXPR_FRAMEWORK_SYMFONY . ' && ' . EXPR_ENV_DEV)]
+function lintYaml(): int
+{
+    if (!fs()->exists(buildLocalPath('vendor/symfony/yaml'))) {
+        io()->warning('Symfony YAML component not found');
+
+        return 0;
+    }
+
+    $checkSchema = fs()->exists(buildLocalPath('vendor/opis/json-schema'));
+    if (!$checkSchema) {
+        io()->warning('Schema validation skipped (syntax only): require opis/json-schema as a dev dependency to enable it');
+    }
+
+    io()->title('Running YAML Linter' . ($checkSchema ? '' : ' (syntax only)'));
+
+    return analyze(buildLintYamlCommand($checkSchema));
+}
+
 #[AsTask(namespace: TAPOMIX_NAMESPACE_QA, description: 'Run PHP-CS-Fixer', aliases: ['php-cs', 'cs'], enabled: EXPR_ENV_DEV)]
 function phpCsFixer(
     #[AsOption(shortcut: 'f', description: 'Really fix issues')]
