@@ -21,8 +21,8 @@ function analyze(array $cmd): int
     return docker_exec((string) variable('DOCKER.SERVICES.PHP'), $cmd, context()->withAllowFailure())->getExitCode() ?? 0;
 }
 
-#[AsTask(namespace: TAPOMIX_NAMESPACE_QA, description: 'Lint Twig templates', aliases: ['lint'], enabled: EXPR_FRAMEWORK_SYMFONY . ' && ' . EXPR_ENV_DEV)]
-function lint(): int
+#[AsTask(namespace: TAPOMIX_NAMESPACE_QA, description: 'Lint Twig templates', aliases: ['lint-twig'], enabled: EXPR_FRAMEWORK_SYMFONY . ' && ' . EXPR_ENV_DEV)]
+function lintTwig(): int
 {
     if (!fs()->exists(buildLocalPath('vendor/symfony/twig-bundle'))) {
         io()->warning('Twig bundle not found');
