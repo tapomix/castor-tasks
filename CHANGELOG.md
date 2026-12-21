@@ -3,21 +3,17 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.7.0] - 2026-12-21
 
 ### Added
 
-- `traefik:visibility:check` (VPS) reports the `websecure` routers, sites and tools alike, that do not declare
-  exactly one of the shared `visibility-private@file` / `visibility-public@file` middlewares, or still use the
-  deprecated `noindex@file`; reads the labels of every container, stopped ones included
-- `lint-yaml` (Symfony, dev) to lint the YAML config files: `lint:yaml --check-schema config/` validates every
-  `when@*` block against `config/schema.json` when `opis/json-schema` is installed, otherwise syntax only with a
-  warning; run by `qa`
+- `traefik:visibility:check` (VPS) checks that every router declares exactly one `visibility-*` middleware
+- `lint-yaml` (Symfony) lints the YAML config, against `config/schema.json` when `opis/json-schema` is installed;
+  run by `qa`
 
 ### Changed
 
-- **Breaking:** the Twig linter `lint` is renamed `lint-twig` (`tapomix-qa:lint-twig`), next to `lint-yaml`; the
-  `lint` alias is removed
+- **Breaking:** `lint` is renamed `lint-twig`, the `lint` alias is removed
 
 ---
 
