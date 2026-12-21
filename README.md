@@ -309,13 +309,14 @@ castor check
 
 ### 🔀 [Traefik Tasks](docs/traefik.md) (`tapomix-traefik`)
 
-Declare the site networks of the Traefik reverse proxy.
+Declare the site networks of the Traefik reverse proxy, and check the visibility of every router (VPS).
 
 ```bash
 castor traefik:site:add <site> [--puppeteer]
 castor traefik:site:puppeteer <site> [--revoke]
 castor traefik:site:remove <site>
 castor traefik:site:list
+castor traefik:visibility:check  # VPS
 ```
 
 ### 🔐 [DNS/DNSSEC Tasks](docs/dns.md) (`tapomix-dns`)

@@ -7,6 +7,9 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- `traefik:visibility:check` (VPS) reports the `websecure` routers, sites and tools alike, that do not declare
+  exactly one of the shared `visibility-private@file` / `visibility-public@file` middlewares, or still use the
+  deprecated `noindex@file`; reads the labels of every container, stopped ones included
 - `lint-yaml` (Symfony, dev) to lint the YAML config files: `lint:yaml --check-schema config/` validates every
   `when@*` block against `config/schema.json` when `opis/json-schema` is installed, otherwise syntax only with a
   warning; run by `qa`

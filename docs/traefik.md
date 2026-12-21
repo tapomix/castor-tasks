@@ -112,6 +112,34 @@ castor traefik:site:list
 
 Shows each declared site and whether it reaches Puppeteer: `V` (green) or `X` (red).
 
+### `visibility:check` - Check the Visibility of the Routers (VPS)
+
+**Aliases:** `tapomix-traefik:visibility:check`, `traefik:visibility:check`
+
+```bash
+castor traefik:visibility:check
+```
+
+Reads the labels of every container, stopped ones included, and checks that each `websecure` router, a site's or a
+tool's, declares exactly one of the two shared visibility middlewares of the Traefik repository:
+`visibility-private@file` or `visibility-public@file`. Traefik enforces nothing: a router with neither sends no
+`Referrer-Policy`, one with both silently keeps the first listed.
+
+| Verdict | Meaning |
+| ------- | ------- |
+| `✔ private` / `✔ public` | exactly one visibility middleware |
+| `✘ noindex@file, deprecated` | the former opt-in of the private sites: switch to `visibility-private@file` |
+| `✘ more than one` | two visibility middlewares, or one plus `noindex@file` |
+| `✘ missing` | none: add `visibility-private@file` or `visibility-public@file` |
+
+Exits non-zero when a router is not `✔`. Run it before removing `noindex` from Traefik: a router still referencing it,
+even on a stopped site, would answer 404 once removed. A router without an `entrypoints` label listens on the default
+entrypoints and is checked too. The routers declared by a file (dashboard, satis) are not seen: they live in the
+Traefik repository.
+
+Only on the VPS (`APP_ENV=prod`), read-only. Locally, the tools behind the loopback-only Traefik (`*.docker.lan`) have
+no visibility to declare: the check would only list false positives.
+
 ---
 
 ## Error Cases
