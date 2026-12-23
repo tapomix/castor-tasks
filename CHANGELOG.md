@@ -3,6 +3,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- `npm` runs in a one-off container when the Node service is not running
+
+---
+
 ## [0.7.0] - 2026-12-21
 
 ### Added

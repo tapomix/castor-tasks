@@ -8,7 +8,14 @@ NPM command wrapper that executes in Docker containers.
 
 This task provides a convenient way to execute NPM commands inside your Docker Node container.
 
-The NPM command is executed using `docker-compose exec` in the Node service, so **the container must be started** to execute commands.
+The NPM command is executed in the Node service, **whether its container is started or not**:
+
+- running: `docker compose exec`, in the container
+- stopped or not created yet: `docker compose run --rm`, in a one-off container
+
+The first `npm install` of a project therefore works before `castor start`, even when the container needs
+`node_modules` to start. If it was started too early and crashes in a loop, run `castor stop` first: it is seen as
+running between two restarts.
 
 ## Available Tasks
 
@@ -36,7 +43,8 @@ The task passes all arguments directly to NPM inside the container:
 ```bash
 # castor npm install
 # becomes:
-docker compose (...options...) exec node npm install
+docker compose exec node npm install     # the service is running
+docker compose run --rm node npm install # otherwise
 ```
 
 ---
@@ -53,6 +61,15 @@ APP_SERVICE_NODE=nodejs
 # or
 APP_SERVICE_NODE=frontend
 ```
+
+A project with its own default context can set it there instead:
+
+```php
+// .castor/castor.php
+return Tapomix\Castor\default_context()->withData(['DOCKER.SERVICES.NODE' => 'frontend']);
+```
+
+A one-off container does not publish the ports of the service: start it first for a dev server (`castor npm run dev`).
 
 ### Context Variables Used
 
