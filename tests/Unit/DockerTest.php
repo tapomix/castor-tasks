@@ -7,6 +7,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 use function Tapomix\Castor\Docker\hasBuildableService;
+use function Tapomix\Castor\Docker\hasRunningService;
 use function Tapomix\Castor\Docker\siteComposeFile;
 use function Tapomix\Castor\Docker\validateComposeFile;
 
@@ -98,5 +99,25 @@ class DockerTest extends TestCase
     {
         // when in doubt, build: docker compose reports the real problem
         $this->assertTrue(hasBuildableService('not json'));
+    }
+
+    public function testListedServiceIsRunning(): void
+    {
+        $this->assertTrue(hasRunningService("db\nnode\n", 'node'));
+    }
+
+    public function testNoServiceIsRunning(): void
+    {
+        $this->assertFalse(hasRunningService('', 'node'));
+    }
+
+    public function testServiceNameIsMatchedWhole(): void
+    {
+        $this->assertFalse(hasRunningService("node-worker\nmy-node\n", 'node'));
+    }
+
+    public function testServiceListWithTtyLineEndings(): void
+    {
+        $this->assertTrue(hasRunningService("db\r\nnode\r\n", 'node'));
     }
 }

@@ -137,6 +137,20 @@ function hasBuildableService(string $configJson): bool
     return array_any($config['services'], fn ($service): bool => \is_array($service) && \array_key_exists('build', $service));
 }
 
+/** A snapshot: a container crashing in a loop is seen as running between two restarts. */
+function isServiceRunning(string $service): bool
+{
+    $services = castor_run([...buildBaseDockerComposeCmd(), 'ps', '--status', 'running', '--services'], context: composeContext()->withQuiet());
+
+    return hasRunningService($services->getOutput(), $service);
+}
+
+/** Read from `docker compose ps --services`: one name per line, with the line endings of a TTY or not. */
+function hasRunningService(string $services, string $service): bool
+{
+    return \in_array($service, \array_map(\trim(...), \explode("\n", $services)), true);
+}
+
 /** The project root as working directory, whatever the shell one: the only way Compose finds `.env` from a subdirectory. */
 function composeContext(?Context $context = null): Context
 {
